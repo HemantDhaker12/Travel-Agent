@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+requests
+langchain
+langchain-community
+chromadb
+pypdf
+jinja2
+reportlab
+ollama

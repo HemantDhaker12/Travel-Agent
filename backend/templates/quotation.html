@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Travel Quotation</title>
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Prevent ugly PDF splitting */
+        .page-break { page-break-before: always; }
+
+        /* Smooth table look inside PDF */
+        table { border-collapse: collapse; width: 100%; }
+
+        th, td {
+            border: 1px solid #FFD700 !important;
+            padding: 10px;
+        }
+
+        /* Premium gold border box */
+        .gold-box {
+            border: 1px solid #FFD700;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white p-10 leading-relaxed">
+
+<!-- HEADER -->
+<div class="header bg-[#1E90FF] p-6 rounded-xl shadow-xl">
+    <h1 class="text-4xl font-extrabold tracking-wide">Travel Quotation</h1>
+    <p class="text-lg mt-2 opacity-90">Destination: {{ data.destination }}</p>
+</div>
+
+<!-- CUSTOMER DETAILS -->
+<div class="mt-12">
+    <h2 class="text-2xl font-bold border-b-2 border-[#1E90FF] pb-1">Customer Details</h2>
+
+    <table class="gold-box mt-4">
+        <tr><td>Days</td><td>{{ data.days }}</td></tr>
+        <tr><td>Nights</td><td>{{ data.nights }}</td></tr>
+        <tr><td>Adults</td><td>{{ data.adults }}</td></tr>
+        <tr><td>Children</td><td>{{ data.children }}</td></tr>
+    </table>
+</div>
+
+<!-- HOTEL INFORMATION -->
+<div class="mt-12">
+    <h2 class="text-2xl font-bold border-b-2 border-[#1E90FF] pb-1">Hotel Information</h2>
+
+    <table class="gold-box mt-4">
+        <tr><td>Name</td><td>{{ data.hotel.name }}</td></tr>
+        <tr><td>Room Type</td><td>{{ data.hotel.room_type }}</td></tr>
+        <tr><td>Price per Night</td><td>{{ data.hotel.price_per_night }}</td></tr>
+        <tr><td>Meal Plan</td><td>{{ data.hotel.meal_plan }}</td></tr>
+    </table>
+</div>
+
+<!-- TRANSPORT -->
+<div class="mt-12">
+    <h2 class="text-2xl font-bold border-b-2 border-[#1E90FF] pb-1">Transport</h2>
+
+    <table class="gold-box mt-4">
+        <tr><td>Type</td><td>{{ data.transport.type }}</td></tr>
+        <tr><td>Price per Day</td><td>{{ data.transport.price_per_day }}</td></tr>
+        <tr><td>Airport Charges</td><td>{{ data.transport.airport_charges }}</td></tr>
+    </table>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="mt-12">
+    <h2 class="text-2xl font-bold border-b-2 border-[#1E90FF] pb-1">Activities</h2>
+
+    <table class="gold-box mt-4">
+        <tr>
+            <th>Activity</th>
+            <th>Price</th>
+        </tr>
+        {% for a in data.activities %}
+        <tr>
+            <td>{{ a.name }}</td>
+            <td>{{ a.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- PAGE BREAK BEFORE PRICING -->
+<div class="page-break mt-12">
+    <h2 class="text-2xl font-bold border-b-2 border-[#1E90FF] pb-1">Pricing Summary</h2>
+
+    <div class="gold-box bg-[#0f0f0f] p-6 mt-4 shadow-xl">
+        <p>Hotel Cost: <span class="text-yellow-300 font-semibold">{{ pricing.hotel_cost }}</span></p>
+        <p>Meal Cost: <span class="text-yellow-300 font-semibold">{{ pricing.meal_cost }}</span></p>
+        <p>Transport Cost: <span class="text-yellow-300 font-semibold">{{ pricing.transport_cost }}</span></p>
+        <p>Activity Cost: <span class="text-yellow-300 font-semibold">{{ pricing.activity_cost }}</span></p>
+        <p>Additional Cost: <span class="text-yellow-300 font-semibold">{{ pricing.additional_cost }}</span></p>
+
+        <p class="mt-4 font-bold text-xl">
+            Subtotal: <span class="text-green-400">{{ pricing.subtotal }}</span>
+        </p>
+        <p class="font-bold text-xl">
+            Tax: <span class="text-red-400">{{ pricing.tax }}</span>
+        </p>
+
+        <p class="font-extrabold text-3xl mt-4 tracking-wide">
+            Grand Total:
+            <span class="text-teal-300">{{ pricing.grand_total }}</span>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
